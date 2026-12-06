@@ -1,7 +1,8 @@
-# Ente Photos offline fork
+# Ente Offline (ente-offline)
 
 Personal, Android-only fork of [ente-io/ente](https://github.com/ente-io/ente). The app shows on-device photos only, runs face recognition on device, and has no Ente account. Its only network use is the one-time download of the CLIP models, which the owner starts by hand (since 2026-11-25). Personal use only: do not assume anything here may be redistributed (see "Models").
 
+- Project name: `ente-offline` (since 2026-12-06; before that the local folder was `ente-photos` and the GitHub fork was `ente`). The local folder and the GitHub fork both have this name. Code names keep `photos` (crate `ente-photos`, library `ente_photos_frb`, `mobile/apps/photos`, namespace `io.ente.photos`): owner's choice, do not rename them.
 - Fork: the owner's GitHub fork (remote `origin`; `git remote -v` shows it). Upstream: remote `upstream`. Work branch: `offline-faces`.
 - Forked from upstream commit `6ace5d3` (2026-11-23), shallow clone (`--depth 1`).
 - Target device: Samsung Galaxy S25 (arm64, Snapdragon 8 Elite, 12 GB RAM).

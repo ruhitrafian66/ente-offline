@@ -1,6 +1,6 @@
 # Rust
 
-Cargo workspace for the Rust code of the Ente Photos offline fork. It holds only what the Flutter app links through `bindings/frb/photos`:
+Cargo workspace for the Rust code of the Ente Offline fork (`ente-offline`). It holds only what the Flutter app links through `bindings/frb/photos`:
 
 - `bindings/frb/photos`, `bindings/frb/log`: the Flutter Rust Bridge crate and its log sink.
 - `crates/ml`, `crates/image`: on-device ML and image decode.
