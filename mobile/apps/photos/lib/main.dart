@@ -35,6 +35,7 @@ import "package:photos/locale.dart";
 import "package:photos/offline_fork.dart";
 import "package:photos/service_locator.dart";
 import 'package:photos/services/app_lifecycle_service.dart';
+import "package:photos/services/format_convert_service.dart";
 import 'package:photos/services/home_widget_service.dart';
 import "package:photos/services/machine_learning/face_ml/person/person_service.dart";
 import "package:photos/services/machine_learning/ml_run_control.dart";
@@ -173,6 +174,9 @@ Future<void> _runInForeground(
       unawaited(SemanticSearchService.instance.init());
       unawaited(MemoryLaneService.instance.init());
     });
+    // Offline fork: puts an original back if the app stopped while it
+    // replaced the file. Must run before the first sync.
+    unawaited(FormatConvertService.instance.recover());
     // Offline fork: the first sync starts 4 s after the first frame, so its
     // full MediaStore listing does not compete with the first thumbnails.
     Future.delayed(

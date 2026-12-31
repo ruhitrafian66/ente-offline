@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "package:photos/ui/settings/file_access_section.dart";
 import "package:photos/ui/tools/debug/app_storage_viewer.dart";
 import "package:photos/ui/tools/exact_duplicates_page.dart";
+import "package:photos/ui/tools/format_convert_page.dart";
 import "package:photos/ui/tools/image_compress_page.dart";
 import "package:photos/ui/tools/person_folders_page.dart";
 import "package:photos/ui/tools/video_compress_page.dart";
@@ -81,6 +82,15 @@ class _FreeUpSpaceOptionsScreenState extends State<FreeUpSpaceOptionsScreen> {
           icon: HugeIcons.strokeRoundedCopy01,
           onTap: () async {
             await routeToPage(context, const ExactDuplicatesPage());
+          },
+        ),
+        _buildFreeSpaceOption(
+          title: "Convert to JPG and MP4", // Offline fork: not localized
+          subtitle:
+              "Replace all other image and video formats, in place", // Offline fork: not localized
+          icon: HugeIcons.strokeRoundedImage01,
+          onTap: () async {
+            await routeToPage(context, const FormatConvertPage());
           },
         ),
         _buildFreeSpaceOption(

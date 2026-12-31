@@ -114,6 +114,17 @@ pub fn decode_image_from_bytes(image_bytes: &[u8]) -> ImageResult<DecodedImage> 
     })
 }
 
+/// The upright image in the colours of the file, and its ICC profile.
+pub(crate) fn decode_bytes_unconverted(
+    image_bytes: &[u8],
+) -> ImageResult<(DynamicImage, Option<Vec<u8>>)> {
+    let decoded = decode_bytes_with_image_crate(image_bytes)?;
+    Ok((
+        orient_decoded_image_from_bytes(decoded.image, image_bytes, decoded.orientation),
+        decoded.icc_profile,
+    ))
+}
+
 fn decode_with_image_crate(image_path: &str) -> ImageResult<DecodedDynamicImage> {
     init_image_decoders();
 

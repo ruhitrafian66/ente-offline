@@ -6,6 +6,7 @@ pub mod error;
 mod heif;
 pub mod image_compression;
 mod jpeg;
+pub mod jpeg_conversion;
 mod jxl;
 mod memory_budget;
 mod png;

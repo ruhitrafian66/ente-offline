@@ -3,6 +3,7 @@ use ente_image::{
     decode::decode_image_from_path,
     decode_bounded,
     image_compression::{EncodedImageFormat, encode_rgb},
+    jpeg_conversion::{JpegConversion, convert_to_jpeg},
 };
 use ente_ml::face::thumbnail::{FaceBox, generate_face_thumbnails_from_path};
 
@@ -56,6 +57,37 @@ pub fn decode_full_to_jpeg(
 ) -> Result<Vec<u8>, RustImageDecodeError> {
     let decoded = decode_image_from_path(&image_path)?;
     Ok(encode_jpeg(&decoded, quality)?)
+}
+
+#[derive(Clone, Debug)]
+pub struct RustConvertedJpeg {
+    pub jpeg: Vec<u8>,
+    pub width: u32,
+    pub height: u32,
+    pub quality: u8,
+    pub psnr: f64,
+}
+
+/// Offline fork: the best JPEG for a tool that replaces the original. Null
+/// when the image has transparent pixels.
+pub fn convert_file_to_jpeg(
+    image_path: String,
+    is_display_p3: bool,
+    qualities: Vec<u8>,
+    min_psnr: f64,
+) -> Result<Option<RustConvertedJpeg>, String> {
+    let bytes = std::fs::read(&image_path).map_err(|e| e.to_string())?;
+    match convert_to_jpeg(&bytes, is_display_p3, &qualities, min_psnr) {
+        Ok(JpegConversion::Converted(result)) => Ok(Some(RustConvertedJpeg {
+            jpeg: result.jpeg,
+            width: result.width,
+            height: result.height,
+            quality: result.quality,
+            psnr: result.psnr,
+        })),
+        Ok(JpegConversion::Transparent) => Ok(None),
+        Err(error) => Err(error.to_string()),
+    }
 }
 
 fn encode_jpeg(decoded: &DecodedImage, quality: Option<u8>) -> Result<Vec<u8>, ImageError> {

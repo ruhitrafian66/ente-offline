@@ -18,6 +18,7 @@ class MainActivity : FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         ScreenImageDecoder.register(flutterEngine.dartExecutor.binaryMessenger)
         NativeThumbnailer.register(this, flutterEngine.dartExecutor.binaryMessenger)
+        MediaFileAccess.register(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun onNewIntent(intent: Intent) {
